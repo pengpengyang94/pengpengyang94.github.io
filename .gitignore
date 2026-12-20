@@ -9,3 +9,8 @@ previews/
 *.log
 .env
 .env.*
+
+# Local source material and working notes (not part of the published site)
+1-Poster/
+整理的文档/
+链接检查报告.md

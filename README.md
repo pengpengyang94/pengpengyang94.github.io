@@ -53,7 +53,9 @@ docs/
 | `/research/` | `/en/research/` |
 | `/cv/` | `/en/cv/` |
 
-目前 Blog、CV 和 Research 均为占位状态，没有示例文章或虚构成果。Google Scholar 链接已接入 Research 页面。
+Blog 已发布 `1-Poster` 中编号 1–3 的三篇中英文文章：Seqman 简明教程、Snakemake 搭建数据分析流程、下载利器 you-get。CV 和 Research 目前仍为占位状态；Google Scholar 链接已接入 Research 页面。
+
+文章图片统一存放在 `public/images/blog/<postSlug>/`，中英文共用。原始 `1-Poster/`、`整理的文档/` 和 `链接检查报告.md` 是本地素材，不进入公开仓库。
 
 ## 部署
 

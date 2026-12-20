@@ -706,7 +706,8 @@ html[lang="en"] .masthead-tagline {
 }
 
 .prose h2,
-.prose h3 {
+.prose h3,
+.prose h4 {
   color: var(--ink-strong);
   font-family: var(--font-hand);
   font-weight: 700;
@@ -723,6 +724,21 @@ html[lang="en"] .masthead-tagline {
   margin: 1.6em 0 0.5em;
   font-size: 26px;
   letter-spacing: -0.01em;
+}
+
+.prose h4 {
+  margin: 1.45em 0 0.45em;
+  font-size: 21px;
+  letter-spacing: 0;
+}
+
+.prose :is(h2, h3, h4) code {
+  padding: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.94em;
+  background: transparent;
+  letter-spacing: inherit;
 }
 
 .prose ul,
@@ -965,7 +981,8 @@ html[lang="en"] .prose {
 }
 
 html[lang="en"] .prose h2,
-html[lang="en"] .prose h3 {
+html[lang="en"] .prose h3,
+html[lang="en"] .prose h4 {
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -1106,7 +1123,7 @@ html[lang="en"] .prose h3 {
   }
 
   .lead-title {
-    font-size: 46px;
+    font-size: clamp(32px, 10.25vw, 46px);
     letter-spacing: -0.03em;
     line-height: 1.24;
   }
@@ -1221,7 +1238,7 @@ html[lang="en"] .prose h3 {
   }
 
   .post-title {
-    font-size: 46px;
+    font-size: clamp(32px, 10.25vw, 46px);
   }
 
   .post-description {
@@ -1246,6 +1263,10 @@ html[lang="en"] .prose h3 {
 
   .prose h3 {
     font-size: 23px;
+  }
+
+  .prose h4 {
+    font-size: 19px;
   }
 
   .notfound-main {

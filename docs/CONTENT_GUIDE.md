@@ -1,6 +1,6 @@
 # 内容更新说明
 
-维护时可以直接把一份同时含中文、英文的 Markdown 发给我。我会拆成两个文件并补齐下面这些元数据。读者看到的页面只显示当前语言的版本；语言切换会跳到另一语言的同一篇文章，找不到时回到该语言的 Blog 首页。
+维护时可以给成对的中英文 Markdown 文件，也可以给一份同时含中文、英文的 Markdown。我会整理成两个文件并补齐下面这些元数据。读者看到的页面只显示当前语言的版本；语言切换会跳到另一语言的同一篇文章，找不到时回到该语言的 Blog 首页。
 
 ## 文章文件
 
@@ -36,8 +36,32 @@ draft: false
 - `date` 使用 `YYYY-MM-DD`。
 - 设置 `draft: true` 时，该文章不会出现在首页、归档列表或生成的静态页面中。
 - `description` 可选；不提供时不会显示摘要。
-- 不要发布占位标题、占位日期或虚构内容。当前站点没有示例文章。
-- 以后可增加图片：放在 `public/` 下，在 Markdown 中以 `/...` 路径引用。
+- 不要发布占位标题、占位日期或虚构内容。当前站点发布的是 `1-Poster` 中编号 1–3 的三篇文章；其余文章仍是草稿。
+- 不要把尚未发布的草稿、原始素材目录或检查报告提交到公开仓库；它们已加入 `.gitignore`。
+
+## 图片存放位置
+
+网站上实际使用的图片放在：
+
+```text
+public/images/blog/<postSlug>/
+```
+
+例如 `you-get-guide` 的图片放在 `public/images/blog/you-get-guide/3-1.png`，在 Markdown 中用网站根路径引用：
+
+```md
+![you-get 支持的部分网站列表截图](/images/blog/you-get-guide/3-7.png)
+```
+
+如果需要固定的显示宽度，也可以使用 HTML：
+
+```html
+<img src="/images/blog/you-get-guide/3-1.png" width="300" alt="图片说明" loading="lazy" decoding="async" />
+```
+
+- 同一篇文章的中英文版本共用 `public/images/blog/<postSlug>/` 里的图片。
+- 原始素材留在 `1-Poster/<文章名>/images/`，不需要为网站改名或移动。发布时我会复制到上面的网站目录，并把 `./images/...` 引用改写成 `/images/blog/<postSlug>/...`。
+- 文件名建议只用小写英文字母、数字和连字符；每张图片都应写 `alt` 文本。
 
 ## 发布
 
