@@ -1,0 +1,50 @@
+---
+import { routes, ui, type Lang, type Section } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  section: Section;
+  zhHref: string;
+  enHref: string;
+}
+
+const { lang, section, zhHref, enHref } = Astro.props;
+const copy = ui[lang];
+
+const items: { key: Section; label: string; href: string }[] = [
+  { key: 'blog', label: copy.nav.blog, href: routes[lang].home },
+  { key: 'research', label: copy.nav.research, href: routes[lang].research },
+  { key: 'cv', label: copy.nav.cv, href: routes[lang].cv },
+];
+---
+
+<header class="site-header">
+  <a class="brand" href={routes[lang].home} aria-label={copy.homeLabel}>
+    {copy.brand}<span class="brand-dot" aria-hidden="true"></span>
+  </a>
+
+  <nav class="topnav" aria-label={copy.navLabel}>
+    {items.map((item) => (
+      <a
+        href={item.href}
+        aria-current={section === item.key ? 'page' : undefined}
+      >
+        {item.label}
+      </a>
+    ))}
+    <span class="nav-sep" aria-hidden="true"></span>
+    <div class="lang-switch" role="group" aria-label={copy.languageLabel}>
+      {lang === 'zh' ? (
+        <span aria-current="true" lang="zh-CN">中文</span>
+      ) : (
+        <a href={zhHref} hreflang="zh-CN" lang="zh-CN">中文</a>
+      )}
+      <span class="lang-slash" aria-hidden="true">/</span>
+      {lang === 'en' ? (
+        <span aria-current="true" lang="en">EN</span>
+      ) : (
+        <a href={enHref} hreflang="en" lang="en">EN</a>
+      )}
+    </div>
+  </nav>
+</header>

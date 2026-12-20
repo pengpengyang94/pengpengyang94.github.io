@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SideLinks from './SideLinks.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import { platforms, routes, ui, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = ui[lang];
+const zhHref = routes.zh.research;
+const enHref = routes.en.research;
+const scholar = platforms.find((platform) => platform.name === 'Google Scholar');
+
+const pageTitle = `${copy.research.title} · Pengpeng Yang`;
+const description = copy.research.body;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  lang={lang}
+  zhHref={zhHref}
+  enHref={enHref}
+>
+  <div class="page" id="top">
+    <div class="sheet">
+      <SiteHeader lang={lang} section="research" zhHref={zhHref} enHref={enHref} />
+
+      <main class="inner-main" id="main-content">
+        <div class="inner-grid">
+          <section class="inner-copy">
+            <p class="inner-kicker">{copy.research.kicker}</p>
+            <h1 class="inner-title">{copy.research.title}</h1>
+            <p class="inner-status">{copy.research.status}</p>
+            <p class="inner-body">{copy.research.body}</p>
+            {scholar && (
+              <div class="inner-actions">
+                <a
+                  class="text-link"
+                  href={scholar.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {copy.research.action}<span class="visually-hidden"> ({copy.openExternal})</span>
+                </a>
+              </div>
+            )}
+          </section>
+
+          <aside class="side">
+            <SideLinks lang={lang} section="research" />
+          </aside>
+        </div>
+      </main>
+
+      <SiteFooter lang={lang} />
+    </div>
+  </div>
+</BaseLayout>

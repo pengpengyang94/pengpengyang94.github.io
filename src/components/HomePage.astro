@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Masthead from './Masthead.astro';
+import SideLinks from './SideLinks.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import { routes, ui, type Lang } from '../data/site';
+import {
+  formatLongDate,
+  formatShortDate,
+  getPostHref,
+  getPosts,
+} from '../lib/posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = ui[lang];
+const posts = await getPosts(lang);
+const lead = posts[0];
+const older = posts.slice(1, 4);
+
+const zhHref = routes.zh.home;
+const enHref = routes.en.home;
+const pageTitle = lang === 'zh' ? '手记 · Pengpeng Yang' : 'Notes · Pengpeng Yang';
+const description =
+  lang === 'zh'
+    ? 'Pengpeng Yang 的个人博客与学术主页。文章、个人简历与学术成果正在整理中。'
+    : 'The personal blog and academic home of Pengpeng Yang. Notes, CV and research are being prepared.';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  lang={lang}
+  zhHref={zhHref}
+  enHref={enHref}
+>
+  <div class="page" id="top">
+    <div class="sheet">
+      <SiteHeader lang={lang} section="blog" zhHref={zhHref} enHref={enHref} />
+      <Masthead lang={lang} />
+
+      <main class="home-main" id="main-content">
+        <div class="home-grid">
+          {lead ? (
+            <article class="lead">
+              <p class="lead-meta">
+                <span class="lead-kind">{lead.data.category}</span>
+                <span class="meta-sep" aria-hidden="true"></span>
+                <time datetime={lead.data.date.toISOString()}>
+                  {formatLongDate(lead.data.date, lang)}
+                </time>
+              </p>
+              <h2 class="lead-title">
+                <a href={getPostHref(lead)}>{lead.data.title}</a>
+              </h2>
+              {lead.data.description && <p class="lead-excerpt">{lead.data.description}</p>}
+              <a class="lead-read" href={getPostHref(lead)}>{copy.readPost}</a>
+            </article>
+          ) : (
+            <section class="lead" aria-labelledby="home-placeholder-title">
+              <p class="lead-meta">
+                <span class="lead-kind">{copy.home.kind}</span>
+                <span class="meta-sep" aria-hidden="true"></span>
+                <span>{copy.home.status}</span>
+              </p>
+              <h2
+                class="lead-title"
+                id="home-placeholder-title"
+                set:html={copy.home.titleHtml}
+              />
+              <p class="lead-excerpt">{copy.home.body}</p>
+            </section>
+          )}
+
+          <aside class="side">
+            {older.length > 0 && (
+              <section class="side-block" aria-labelledby={`older-title-${lang}`}>
+                <div class="side-head">
+                  <h2 class="side-title" id={`older-title-${lang}`}>{copy.olderPosts}</h2>
+                  <a href={routes[lang].blog}>{copy.allPosts}</a>
+                </div>
+                <div class="older-list">
+                  {older.map((post) => (
+                    <a class="older-item" href={getPostHref(post)}>
+                      <span class="older-title">{post.data.title}</span>
+                      <time class="older-date" datetime={post.data.date.toISOString()}>
+                        {formatShortDate(post.data.date)}
+                      </time>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+            <SideLinks lang={lang} section="blog" />
+          </aside>
+        </div>
+      </main>
+
+      <SiteFooter lang={lang} />
+    </div>
+  </div>
+</BaseLayout>

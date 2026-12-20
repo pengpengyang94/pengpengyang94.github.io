@@ -1,0 +1,49 @@
+---
+import { platforms, routes, ui, type Lang, type Section } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  section?: Section;
+}
+
+const { lang, section } = Astro.props;
+const copy = ui[lang];
+---
+
+<section class="side-block" aria-labelledby={`elsewhere-title-${lang}`}>
+  <div class="side-head">
+    <h2 class="side-title" id={`elsewhere-title-${lang}`}>{copy.otherPlatforms}</h2>
+  </div>
+  <div class="platform-list">
+    {platforms.map((platform) => (
+      <a
+        class="platform-link"
+        href={platform.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {platform.name}<span class="visually-hidden"> ({copy.openExternal})</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<section class="side-block" aria-labelledby={`dossier-title-${lang}`}>
+  <div class="side-head">
+    <h2 class="side-title" id={`dossier-title-${lang}`}>{copy.dossier}</h2>
+  </div>
+  <div class="dossier">
+    <a
+      href={routes[lang].research}
+      aria-current={section === 'research' ? 'page' : undefined}
+    >
+      {copy.researchName}<small>{copy.inProgress}</small>
+    </a>
+    <a
+      href={routes[lang].cv}
+      aria-current={section === 'cv' ? 'page' : undefined}
+    >
+      {copy.cvName}<small>{copy.inPreparation}</small>
+    </a>
+  </div>
+</section>

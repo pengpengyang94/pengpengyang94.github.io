@@ -1,0 +1,18 @@
+---
+import { ui, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = ui[lang];
+---
+
+<div class="masthead" data-lang={lang}>
+  <h1 class="notes">Notes</h1>
+  <div class="masthead-note">
+    <div class="masthead-cn">手记</div>
+    <p class="masthead-tagline">{copy.tagline}</p>
+  </div>
+</div>

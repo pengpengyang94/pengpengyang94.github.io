@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SideLinks from './SideLinks.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import { routes, ui, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = ui[lang];
+const zhHref = routes.zh.cv;
+const enHref = routes.en.cv;
+
+const pageTitle = `${copy.cv.title} · Pengpeng Yang`;
+const description = copy.cv.body;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  lang={lang}
+  zhHref={zhHref}
+  enHref={enHref}
+>
+  <div class="page" id="top">
+    <div class="sheet">
+      <SiteHeader lang={lang} section="cv" zhHref={zhHref} enHref={enHref} />
+
+      <main class="inner-main" id="main-content">
+        <div class="inner-grid">
+          <section class="inner-copy">
+            <p class="inner-kicker">{copy.cv.kicker}</p>
+            <h1 class="inner-title">{copy.cv.title}</h1>
+            <p class="inner-status">{copy.cv.status}</p>
+            <p class="inner-body">{copy.cv.body}</p>
+          </section>
+
+          <aside class="side">
+            <SideLinks lang={lang} section="cv" />
+          </aside>
+        </div>
+      </main>
+
+      <SiteFooter lang={lang} />
+    </div>
+  </div>
+</BaseLayout>

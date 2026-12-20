@@ -1,0 +1,60 @@
+# 手记 / Notes
+
+Pengpeng Yang 的个人网站：[pengpengyang94.github.io](https://pengpengyang94.github.io/)
+
+一个以 Blog 为主的双语个人站点。视觉方向来自「一纸 / One Sheet」：
+
+- 黄油色桌面、单张白纸、墨绿文字
+- 标题使用霞鹜文楷与 Fraunces，界面使用 Instrument Sans
+- 中文默认在 `/`，英文在 `/en/`
+- CV 与学术成果是次要入口
+
+站点使用 Astro 静态构建，推送到 `main` 后由 GitHub Actions 发布到 GitHub Pages。
+
+## 本地运行
+
+需要 Node.js 24 和 pnpm 11。
+
+```bash
+pnpm install
+pnpm dev
+pnpm build
+pnpm check
+```
+
+构建输出在 `dist/`。
+
+## 目录
+
+```text
+src/
+  components/          共享的页面组件
+  content/blog/        Blog 文章（Markdown）
+  data/site.ts         导航、链接与双语文案
+  layouts/             HTML 基础布局
+  lib/posts.ts         文章查询与日期格式化
+  pages/               中英文页面路由
+  styles/global.css    整体样式与响应式规则
+public/
+  fonts/               自托管字体与许可证
+  favicon.svg
+  og-image.png
+  robots.txt
+docs/
+  CONTENT_GUIDE.md     文章格式与更新说明
+```
+
+## 页面
+
+| 中文 | English |
+| --- | --- |
+| `/` | `/en/` |
+| `/blog/` | `/en/blog/` |
+| `/research/` | `/en/research/` |
+| `/cv/` | `/en/cv/` |
+
+目前 Blog、CV 和 Research 均为占位状态，没有示例文章或虚构成果。Google Scholar 链接已接入 Research 页面。
+
+## 部署
+
+`.github/workflows/deploy.yml` 在每次推送到 `main` 时执行 `withastro/action` 构建，并通过 `actions/deploy-pages` 发布。仓库名称为 `pengpengyang94.github.io`，因此使用账号级 GitHub Pages 地址，不需要 `base` 路径或 `CNAME`。

@@ -1,0 +1,65 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import { routes, ui } from '../data/site';
+import {
+  formatLongDate,
+  getAlternatePostHref,
+  getPostHref,
+  type BlogPost,
+} from '../lib/posts';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const lang = post.data.lang;
+const copy = ui[lang];
+const currentHref = getPostHref(post);
+const alternateHref = await getAlternatePostHref(post);
+const zhHref = lang === 'zh' ? currentHref : alternateHref;
+const enHref = lang === 'en' ? currentHref : alternateHref;
+const { Content } = await render(post);
+
+const pageTitle = `${post.data.title} · Pengpeng Yang`;
+const description = post.data.description ?? copy.post.empty;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  lang={lang}
+  zhHref={zhHref}
+  enHref={enHref}
+  article
+  publishedTime={post.data.date}
+>
+  <div class="page" id="top">
+    <div class="sheet">
+      <SiteHeader lang={lang} section="blog" zhHref={zhHref} enHref={enHref} />
+
+      <main class="post-main" id="main-content">
+        <article class="post">
+          <a class="post-back" href={routes[lang].blog}>{copy.post.back}</a>
+          <p class="post-meta">
+            <span class="post-kind">{post.data.category}</span>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <time datetime={post.data.date.toISOString()}>
+              {formatLongDate(post.data.date, lang)}
+            </time>
+          </p>
+          <h1 class="post-title">{post.data.title}</h1>
+          {post.data.description && <p class="post-description">{post.data.description}</p>}
+          <div class="prose">
+            <Content />
+          </div>
+        </article>
+      </main>
+
+      <SiteFooter lang={lang} />
+    </div>
+  </div>
+</BaseLayout>

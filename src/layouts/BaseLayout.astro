@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import { SITE_URL, ui, type Lang } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  zhHref?: string;
+  enHref?: string;
+  noindex?: boolean;
+  article?: boolean;
+  publishedTime?: Date;
+  image?: string;
+}
+
+const {
+  title,
+  description,
+  lang,
+  zhHref,
+  enHref,
+  noindex = false,
+  article = false,
+  publishedTime,
+  image = '/og-image.png',
+} = Astro.props;
+
+const base = Astro.site ?? new URL(SITE_URL);
+const canonicalHref = lang === 'zh' ? zhHref : enHref;
+const canonical = canonicalHref ? new URL(canonicalHref, base).href : undefined;
+const imageHref = new URL(image, base).href;
+const copy = ui[lang];
+---
+
+<!doctype html>
+<html lang={copy.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#F0E5A7" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {zhHref && <link rel="alternate" hreflang="zh-CN" href={new URL(zhHref, base).href} />}
+    {enHref && <link rel="alternate" hreflang="en" href={new URL(enHref, base).href} />}
+    {zhHref && <link rel="alternate" hreflang="x-default" href={new URL(zhHref, base).href} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content="Notes / 手记" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={copy.ogLocale} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={imageHref} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {article && publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+
+    <link rel="preload" href="/fonts/latin/instrument-sans-latin-1-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/latin/fraunces-latin-1-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/latin/instrument-sans.css" />
+    <link rel="stylesheet" href="/fonts/latin/fraunces.css" />
+    <link rel="stylesheet" href="/fonts/wenkai/lxgwwenkai-regular.css" />
+    <link rel="stylesheet" href="/fonts/wenkai/lxgwwenkai-bold.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{copy.skip}</a>
+    <slot />
+  </body>
+</html>
