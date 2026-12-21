@@ -16,6 +16,7 @@ src/content/blog/my-first-note.en.md
 ```md
 ---
 postSlug: my-first-note
+order: 35
 title: 文章的中文标题
 description: 一句用于首页与分享卡片的摘要。
 date: 2026-12-20
@@ -33,11 +34,24 @@ draft: false
 
 - `postSlug` 只使用小写英文字母、数字和连字符，例如 `my-first-note`；中英文文件必须相同。
 - 不要使用 frontmatter 字段名 `slug`。Astro 的 glob loader 会把它当作内容条目 ID，导致同名的中英文条目互相覆盖；本站使用 `postSlug`。
+- `order` 是该篇在原稿目录中的编号；发布日期相同时，首页和文章列表按编号从大到小排列。
 - `date` 使用 `YYYY-MM-DD`。
 - 设置 `draft: true` 时，该文章不会出现在首页、归档列表或生成的静态页面中。
 - `description` 可选；不提供时不会显示摘要。
-- 不要发布占位标题、占位日期或虚构内容。当前站点发布的是 `1-Poster` 中编号 1–3 的三篇文章；其余文章仍是草稿。
+- 不要发布占位标题、占位日期或虚构内容。当前站点已发布 `1-Poster` 中编号 1–34 的全部 34 篇文章。
 - 不要把尚未发布的草稿、原始素材目录或检查报告提交到公开仓库；它们已加入 `.gitignore`。
+
+## 分类
+
+当前使用以下五类，中英文页面分别显示中文或英文分类名：
+
+| 中文 | English |
+| --- | --- |
+| 生信工具 | Bioinformatics tools |
+| 蛋白结构与分子模拟 | Protein structures & modeling |
+| R 与数据可视化 | R & data visualization |
+| Linux 与开发环境 | Linux & environments |
+| 效率工具与写作 | Productivity & writing |
 
 ## 图片存放位置
 

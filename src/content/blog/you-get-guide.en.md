@@ -1,9 +1,10 @@
 ---
 postSlug: you-get-guide
+order: 3
 title: "you-get: A Handy Download Tool"
 description: "This article is based mainly on the you-get documentation in Chinese, condensed and supplemented with some extra notes."
 date: 2019-03-14
-category: "Software guide"
+category: "Productivity & writing"
 lang: en
 draft: false
 ---

@@ -11,6 +11,7 @@ const blog = defineCollection({
     date: z.coerce.date(),
     category: z.string().min(1),
     lang: z.enum(['zh', 'en']),
+    order: z.number().int().positive().optional(),
     draft: z.boolean().default(false),
   }),
 });

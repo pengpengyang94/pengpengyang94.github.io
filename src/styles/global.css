@@ -369,6 +369,7 @@ html[lang="en"] .masthead-tagline {
   font-size: 20px;
   letter-spacing: 0.015em;
   line-height: 1.82;
+  overflow-wrap: anywhere;
 }
 
 .lead-read {
@@ -695,6 +696,7 @@ html[lang="en"] .masthead-tagline {
   font-size: 19px;
   letter-spacing: 0.01em;
   line-height: 1.95;
+  overflow-wrap: anywhere;
 }
 
 .prose > :first-child {
@@ -817,6 +819,11 @@ html[lang="en"] .masthead-tagline {
   height: auto;
   margin: 1.6em auto;
   border-radius: 2px;
+}
+
+.prose img.align-left {
+  margin-right: auto;
+  margin-left: 0;
 }
 
 .prose table {

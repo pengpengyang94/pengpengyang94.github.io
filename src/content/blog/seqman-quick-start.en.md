@@ -1,9 +1,10 @@
 ---
 postSlug: seqman-quick-start
+order: 1
 title: "SeqMan Quick Start Guide"
 description: "SeqMan is a component of DNASTAR whose main purpose is sequence alignment and assembly. It is practical and easy to use."
 date: 2019-03-05
-category: "Software guide"
+category: "Bioinformatics tools"
 lang: en
 draft: false
 ---

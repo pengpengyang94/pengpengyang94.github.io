@@ -1,9 +1,10 @@
 ---
 postSlug: you-get-guide
+order: 3
 title: "下载利器 you-get"
 description: "本文编写主要根据you-get中文说明进行删减，并添加一些额外说明。"
 date: 2019-03-14
-category: "软件教程"
+category: "效率工具与写作"
 lang: zh
 draft: false
 ---

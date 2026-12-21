@@ -1,9 +1,10 @@
 ---
 postSlug: snakemake-workflows
+order: 2
 title: "Building Data Analysis Pipelines with Snakemake"
 description: "Snakemake is a tool for building data analysis pipelines based on Python 3. It is well suited to handling large amounts of data that need to be processed in a certain pattern, without having to enter commands step by step to carry out the analysis."
 date: 2019-03-12
-category: "Software guide"
+category: "Bioinformatics tools"
 lang: en
 draft: false
 ---

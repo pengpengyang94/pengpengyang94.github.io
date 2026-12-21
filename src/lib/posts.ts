@@ -9,9 +9,12 @@ export async function getPosts(lang: Lang): Promise<BlogPost[]> {
     (entry) => entry.data.lang === lang && !entry.data.draft,
   );
 
-  return posts.sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-  );
+  return posts.sort((a, b) => {
+    const byDate = b.data.date.getTime() - a.data.date.getTime();
+    if (byDate !== 0) return byDate;
+
+    return (b.data.order ?? 0) - (a.data.order ?? 0);
+  });
 }
 
 export function getSlug(post: BlogPost): string {

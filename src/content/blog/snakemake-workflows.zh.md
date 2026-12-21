@@ -1,9 +1,10 @@
 ---
 postSlug: snakemake-workflows
+order: 2
 title: "Snakemake搭建数据分析流程"
 description: "Snakemake是基于Python3来搭建数据分析流程的一种工具。非常适合处理大量需要按照一定模式处理的数据，不需要一步一步的输入指令来进行分析。"
 date: 2019-03-12
-category: "软件教程"
+category: "生信工具"
 lang: zh
 draft: false
 ---

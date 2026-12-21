@@ -53,7 +53,7 @@ docs/
 | `/research/` | `/en/research/` |
 | `/cv/` | `/en/cv/` |
 
-Blog 已发布 `1-Poster` 中编号 1–3 的三篇中英文文章：Seqman 简明教程、Snakemake 搭建数据分析流程、下载利器 you-get。CV 和 Research 目前仍为占位状态；Google Scholar 链接已接入 Research 页面。
+Blog 已发布 `1-Poster` 中编号 1–34 的全部 34 篇中英文文章（68 个语言页面），分为生信工具、蛋白结构与分子模拟、R 与数据可视化、Linux 与开发环境、效率工具与写作五类。CV 和 Research 目前仍为占位状态；Google Scholar 链接已接入 Research 页面。
 
 文章图片统一存放在 `public/images/blog/<postSlug>/`，中英文共用。原始 `1-Poster/`、`整理的文档/` 和 `链接检查报告.md` 是本地素材，不进入公开仓库。
 

@@ -1,9 +1,10 @@
 ---
 postSlug: seqman-quick-start
+order: 1
 title: "Seqman简明教程"
 description: "Seqman是DNAstar中的一个子功能，主要作用是序列的比对拼接，其功能实用且操作简单。"
 date: 2019-03-05
-category: "软件教程"
+category: "生信工具"
 lang: zh
 draft: false
 ---
