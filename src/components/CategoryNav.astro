@@ -1,0 +1,56 @@
+---
+import {
+  categories,
+  getCategoryHref,
+  type CategorySlug,
+} from '../data/categories';
+import { routes, ui, type Lang } from '../data/site';
+import type { BlogPost } from '../lib/posts';
+
+interface Props {
+  lang: Lang;
+  posts: BlogPost[];
+  active?: CategorySlug;
+  variant: 'sidebar' | 'inline';
+}
+
+const { lang, posts, active, variant } = Astro.props;
+const copy = ui[lang];
+const counts = Object.fromEntries(
+  categories.map((category) => [
+    category.slug,
+    posts.filter((post) => post.data.category === category.label[lang]).length,
+  ]),
+);
+---
+
+<nav
+  class:list={[
+    'category-panel',
+    `category-panel--${variant}`,
+    variant === 'sidebar' && 'side-block',
+  ]}
+  aria-label={copy.browseByTopicLabel}
+>
+  <h2 class="side-title category-panel-title">{copy.browseByTopic}</h2>
+  <div class="category-panel-list">
+    <a
+      class="category-panel-link"
+      href={routes[lang].blog}
+      aria-current={active ? undefined : 'page'}
+    >
+      <span>{copy.allPosts}</span>
+      <span class="category-panel-count">{posts.length}</span>
+    </a>
+    {categories.map((category) => (
+      <a
+        class="category-panel-link"
+        href={getCategoryHref(lang, category.slug)}
+        aria-current={active === category.slug ? 'page' : undefined}
+      >
+        <span>{category.label[lang]}</span>
+        <span class="category-panel-count">{counts[category.slug]}</span>
+      </a>
+    ))}
+  </div>
+</nav>

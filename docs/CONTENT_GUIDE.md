@@ -43,15 +43,17 @@ draft: false
 
 ## 分类
 
-当前使用以下五类，中英文页面分别显示中文或英文分类名：
+当前使用以下五类，中英文页面分别显示中文或英文分类名，文章 `category` 必须使用对应语言的名称：
 
-| 中文 | English |
-| --- | --- |
-| 生信工具 | Bioinformatics tools |
-| 蛋白结构与分子模拟 | Protein structures & modeling |
-| R 与数据可视化 | R & data visualization |
-| Linux 与开发环境 | Linux & environments |
-| 效率工具与写作 | Productivity & writing |
+| 中文 | English | URL slug |
+| --- | --- | --- |
+| 生信工具 | Bioinformatics tools | `bioinformatics` |
+| 蛋白结构与分子模拟 | Protein structures & modeling | `protein-structures` |
+| R 与数据可视化 | R & data visualization | `r-data-visualization` |
+| Linux 与开发环境 | Linux & environments | `linux-environments` |
+| 效率工具与写作 | Productivity & writing | `productivity-writing` |
+
+分类按钮只出现在「全部文章」页，点击后进入独立主题页，例如 `/blog/topic/r-data-visualization/` 或 `/en/blog/topic/r-data-visualization/`。分类的 slug、双语名称和主题页链接统一维护在 `src/data/categories.ts`；增删或改名分类时需要同步修改该文件。
 
 ## 图片存放位置
 

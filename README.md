@@ -30,6 +30,7 @@ pnpm check
 src/
   components/          共享的页面组件
   content/blog/        Blog 文章（Markdown）
+  data/categories.ts   主题分类、slug 与主题页链接
   data/site.ts         导航、链接与双语文案
   layouts/             HTML 基础布局
   lib/posts.ts         文章查询与日期格式化
@@ -50,6 +51,7 @@ docs/
 | --- | --- |
 | `/` | `/en/` |
 | `/blog/` | `/en/blog/` |
+| `/blog/topic/<slug>/` | `/en/blog/topic/<slug>/` |
 | `/research/` | `/en/research/` |
 | `/cv/` | `/en/cv/` |
 

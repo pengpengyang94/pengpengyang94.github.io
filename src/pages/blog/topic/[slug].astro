@@ -1,0 +1,19 @@
+---
+import BlogIndexPage from '../../../components/BlogIndexPage.astro';
+import { categories, type CategorySlug } from '../../../data/categories';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+    props: { categorySlug: category.slug },
+  }));
+}
+
+interface Props {
+  categorySlug: CategorySlug;
+}
+
+const { categorySlug } = Astro.props;
+---
+
+<BlogIndexPage lang="zh" categorySlug={categorySlug} />

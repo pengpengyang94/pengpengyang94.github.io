@@ -1,24 +1,47 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryNav from './CategoryNav.astro';
 import SideLinks from './SideLinks.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
+import {
+  getCategory,
+  getCategoryHref,
+  type CategorySlug,
+} from '../data/categories';
 import { routes, ui, type Lang } from '../data/site';
 import { formatShortDate, getPostHref, getPosts } from '../lib/posts';
 
 interface Props {
   lang: Lang;
+  categorySlug?: CategorySlug;
 }
 
-const { lang } = Astro.props;
+const { lang, categorySlug } = Astro.props;
 const copy = ui[lang];
-const posts = await getPosts(lang);
-const zhHref = routes.zh.blog;
-const enHref = routes.en.blog;
+const category = getCategory(categorySlug);
+if (categorySlug && !category) {
+  throw new Error(`Unknown category: ${categorySlug}`);
+}
 
-const pageTitle = `${copy.blog.title} · Pengpeng Yang`;
-const description =
-  lang === 'zh'
+const allPosts = await getPosts(lang);
+const posts = category
+  ? allPosts.filter((post) => post.data.category === category.label[lang])
+  : allPosts;
+const heading = category ? category.label[lang] : copy.blog.title;
+const zhHref = category
+  ? getCategoryHref('zh', category.slug)
+  : routes.zh.blog;
+const enHref = category
+  ? getCategoryHref('en', category.slug)
+  : routes.en.blog;
+
+const pageTitle = `${heading} · Pengpeng Yang`;
+const description = category
+  ? lang === 'zh'
+    ? `Pengpeng Yang 的「${heading}」主题文章。`
+    : `Posts by Pengpeng Yang on ${heading}.`
+  : lang === 'zh'
     ? 'Pengpeng Yang 的全部文章。'
     : 'All posts by Pengpeng Yang.';
 ---
@@ -36,9 +59,20 @@ const description =
 
       <main class="inner-main" id="main-content">
         <div class="inner-grid">
-          <section class="inner-copy">
+          <section
+            class:list={[
+              'inner-copy',
+              { 'is-topic-view': Boolean(category) },
+            ]}
+          >
             <p class="inner-kicker">{copy.blog.kicker}</p>
-            <h1 class="inner-title">{copy.blog.title}</h1>
+            <h1 class="inner-title">{heading}</h1>
+            <CategoryNav
+              lang={lang}
+              posts={allPosts}
+              active={categorySlug}
+              variant="inline"
+            />
 
             {posts.length === 0 ? (
               <>
@@ -62,6 +96,12 @@ const description =
 
           <aside class="side">
             <SideLinks lang={lang} section="blog" />
+            <CategoryNav
+              lang={lang}
+              posts={allPosts}
+              active={categorySlug}
+              variant="sidebar"
+            />
           </aside>
         </div>
       </main>
