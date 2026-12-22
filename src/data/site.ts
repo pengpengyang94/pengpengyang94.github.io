@@ -56,6 +56,11 @@ export const ui = {
     allPosts: '全部文章',
     browseByTopic: '按主题看',
     browseByTopicLabel: '按主题查看文章',
+    pagination: {
+      label: '文章分页',
+      previous: '上一页',
+      next: '下一页',
+    },
     olderPosts: '更早的文章',
     inProgress: '整理中',
     inPreparation: '制作中',
@@ -120,6 +125,11 @@ export const ui = {
     allPosts: 'All posts',
     browseByTopic: 'Browse by topic',
     browseByTopicLabel: 'Browse posts by topic',
+    pagination: {
+      label: 'Pagination',
+      previous: 'Previous',
+      next: 'Next',
+    },
     olderPosts: 'Earlier posts',
     inProgress: 'In progress',
     inPreparation: 'In preparation',

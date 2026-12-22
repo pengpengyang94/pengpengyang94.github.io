@@ -55,6 +55,8 @@ draft: false
 
 分类按钮只出现在「全部文章」页，点击后进入独立主题页，例如 `/blog/topic/r-data-visualization/` 或 `/en/blog/topic/r-data-visualization/`。分类的 slug、双语名称和主题页链接统一维护在 `src/data/categories.ts`；增删或改名分类时需要同步修改该文件。
 
+文章列表每页显示 15 篇。第 1 页仍是 `/blog/` 或 `/en/blog/`，第 2 页起使用 `/blog/page/2/` 这样的地址；主题页同理。分页由 `src/lib/pagination.ts` 统一控制。
+
 ## 图片存放位置
 
 网站上实际使用的图片放在：

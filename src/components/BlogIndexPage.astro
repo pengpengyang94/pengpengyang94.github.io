@@ -1,23 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CategoryNav from './CategoryNav.astro';
+import Pagination from './Pagination.astro';
 import SideLinks from './SideLinks.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 import {
   getCategory,
-  getCategoryHref,
   type CategorySlug,
 } from '../data/categories';
-import { routes, ui, type Lang } from '../data/site';
-import { formatShortDate, getPostHref, getPosts } from '../lib/posts';
+import { ui, type Lang } from '../data/site';
+import { getPageCount, getPagePosts, getPaginationHref } from '../lib/pagination';
+import { formatShortDate, getCategoryPosts, getPostHref, getPosts } from '../lib/posts';
 
 interface Props {
   lang: Lang;
   categorySlug?: CategorySlug;
+  currentPage?: number;
 }
 
-const { lang, categorySlug } = Astro.props;
+const { lang, categorySlug, currentPage = 1 } = Astro.props;
 const copy = ui[lang];
 const category = getCategory(categorySlug);
 if (categorySlug && !category) {
@@ -25,18 +27,25 @@ if (categorySlug && !category) {
 }
 
 const allPosts = await getPosts(lang);
-const posts = category
-  ? allPosts.filter((post) => post.data.category === category.label[lang])
+const archivePosts = category
+  ? getCategoryPosts(allPosts, lang, category.slug)
   : allPosts;
+const totalPages = getPageCount(archivePosts.length);
+if (currentPage < 1 || currentPage > totalPages) {
+  throw new Error(`Invalid page: ${currentPage}`);
+}
+const posts = getPagePosts(archivePosts, currentPage);
 const heading = category ? category.label[lang] : copy.blog.title;
-const zhHref = category
-  ? getCategoryHref('zh', category.slug)
-  : routes.zh.blog;
-const enHref = category
-  ? getCategoryHref('en', category.slug)
-  : routes.en.blog;
+const zhHref = getPaginationHref('zh', currentPage, category?.slug);
+const enHref = getPaginationHref('en', currentPage, category?.slug);
 
-const pageTitle = `${heading} · Pengpeng Yang`;
+const pageSuffix =
+  currentPage > 1
+    ? lang === 'zh'
+      ? ` · 第 ${currentPage} 页`
+      : ` · Page ${currentPage}`
+    : '';
+const pageTitle = `${heading}${pageSuffix} · Pengpeng Yang`;
 const description = category
   ? lang === 'zh'
     ? `Pengpeng Yang 的「${heading}」主题文章。`
@@ -92,6 +101,12 @@ const description = category
                 ))}
               </div>
             )}
+            <Pagination
+              lang={lang}
+              currentPage={currentPage}
+              totalPages={totalPages}
+              categorySlug={categorySlug}
+            />
           </section>
 
           <aside class="side">

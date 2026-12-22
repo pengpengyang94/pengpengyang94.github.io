@@ -1,0 +1,36 @@
+---
+import BlogIndexPage from '../../../../../components/BlogIndexPage.astro';
+import {
+  categories,
+  type CategorySlug,
+} from '../../../../../data/categories';
+import { getPageCount } from '../../../../../lib/pagination';
+import { getCategoryPosts, getPosts } from '../../../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('zh');
+
+  return categories.flatMap((category) => {
+    const totalPages = getPageCount(
+      getCategoryPosts(posts, 'zh', category.slug).length,
+    );
+
+    return Array.from({ length: totalPages - 1 }, (_, index) => {
+      const currentPage = index + 2;
+      return {
+        params: { slug: category.slug, page: String(currentPage) },
+        props: { categorySlug: category.slug, currentPage },
+      };
+    });
+  });
+}
+
+interface Props {
+  categorySlug: CategorySlug;
+  currentPage: number;
+}
+
+const { categorySlug, currentPage } = Astro.props;
+---
+
+<BlogIndexPage lang="zh" categorySlug={categorySlug} currentPage={currentPage} />

@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCategory, type CategorySlug } from '../data/categories';
 import { routes, type Lang } from '../data/site';
 
 export type BlogPost = CollectionEntry<'blog'>;
@@ -19,6 +20,18 @@ export async function getPosts(lang: Lang): Promise<BlogPost[]> {
 
 export function getSlug(post: BlogPost): string {
   return post.data.postSlug;
+}
+
+export function getCategoryPosts(
+  posts: BlogPost[],
+  lang: Lang,
+  categorySlug: CategorySlug,
+): BlogPost[] {
+  const category = getCategory(categorySlug);
+
+  return category
+    ? posts.filter((post) => post.data.category === category.label[lang])
+    : [];
 }
 
 export function getPostHref(post: BlogPost): string {

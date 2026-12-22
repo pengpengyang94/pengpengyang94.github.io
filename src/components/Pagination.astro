@@ -1,0 +1,86 @@
+---
+import type { CategorySlug } from '../data/categories';
+import { ui, type Lang } from '../data/site';
+import { getPaginationHref, getPaginationItems } from '../lib/pagination';
+
+interface Props {
+  lang: Lang;
+  currentPage: number;
+  totalPages: number;
+  categorySlug?: CategorySlug;
+}
+
+const { lang, currentPage, totalPages, categorySlug } = Astro.props;
+const copy = ui[lang];
+const items = getPaginationItems(currentPage, totalPages);
+const pageLabel = (page: number) =>
+  lang === 'zh' ? `第 ${page} 页` : `Page ${page}`;
+---
+
+{
+  totalPages > 1 && (
+    <nav class="pagination" aria-label={copy.pagination.label}>
+      {currentPage > 1 ? (
+        <a
+          class="pagination-direction"
+          href={getPaginationHref(lang, currentPage - 1, categorySlug)}
+          rel="prev"
+        >
+          <span aria-hidden="true">←</span>
+          <span>{copy.pagination.previous}</span>
+        </a>
+      ) : (
+        <span class="pagination-direction is-disabled" aria-disabled="true">
+          <span aria-hidden="true">←</span>
+          <span>{copy.pagination.previous}</span>
+        </span>
+      )}
+
+      <ol class="pagination-pages">
+        {items.map((item) =>
+          item === 'ellipsis' ? (
+            <li aria-hidden="true">
+              <span class="pagination-ellipsis">…</span>
+            </li>
+          ) : (
+            <li>
+              {item === currentPage ? (
+                <span
+                  class="pagination-number is-current"
+                  aria-current="page"
+                  aria-label={pageLabel(item)}
+                >
+                  {item}
+                </span>
+              ) : (
+                <a
+                  class="pagination-number"
+                  href={getPaginationHref(lang, item, categorySlug)}
+                  aria-label={pageLabel(item)}
+                >
+                  {item}
+                </a>
+              )}
+            </li>
+          ),
+        )}
+      </ol>
+
+      {currentPage < totalPages ? (
+        <a
+          class="pagination-direction"
+          href={getPaginationHref(lang, currentPage + 1, categorySlug)}
+          rel="next"
+        >
+          <span>{copy.pagination.next}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      ) : (
+        <span class="pagination-direction is-disabled" aria-disabled="true">
+          <span>{copy.pagination.next}</span>
+          <span aria-hidden="true">→</span>
+        </span>
+      )}
+    </nav>
+  )
+}

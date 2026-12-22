@@ -727,6 +727,88 @@ html[lang="en"] .category-panel-link {
   grid-template-columns: 114px minmax(0, 1fr);
 }
 
+.pagination {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 16px;
+  margin-top: 28px;
+  font-family: var(--font-ui);
+}
+
+.pagination-direction {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.pagination-direction:last-child {
+  justify-self: end;
+}
+
+.pagination-direction:hover {
+  color: var(--accent);
+}
+
+.pagination-direction.is-disabled {
+  color: var(--muted);
+  cursor: default;
+  opacity: 0.42;
+  text-decoration: none;
+}
+
+.pagination-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagination-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagination-number:hover {
+  color: var(--accent);
+  border-color: var(--line);
+}
+
+.pagination-number.is-current {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.pagination-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 32px;
+  color: var(--muted);
+}
+
 /* Blog post */
 
 .post-main {
@@ -1428,6 +1510,27 @@ html[lang="en"] .prose h4 {
 
   .is-topic-view .archive-item {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagination {
+    column-gap: 8px;
+    margin-top: 24px;
+  }
+
+  .pagination-direction {
+    gap: 4px;
+    font-size: 13px;
+  }
+
+  .pagination-number {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .pagination-ellipsis {
+    width: 20px;
+    height: 28px;
   }
 }
 

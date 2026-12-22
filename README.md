@@ -34,6 +34,7 @@ src/
   data/site.ts         导航、链接与双语文案
   layouts/             HTML 基础布局
   lib/posts.ts         文章查询与日期格式化
+  lib/pagination.ts    文章列表分页（每页 15 篇）
   pages/               中英文页面路由
   styles/global.css    整体样式与响应式规则
 public/
@@ -51,13 +52,17 @@ docs/
 | --- | --- |
 | `/` | `/en/` |
 | `/blog/` | `/en/blog/` |
+| `/blog/page/<n>/` | `/en/blog/page/<n>/` |
 | `/blog/topic/<slug>/` | `/en/blog/topic/<slug>/` |
+| `/blog/topic/<slug>/page/<n>/` | `/en/blog/topic/<slug>/page/<n>/` |
 | `/research/` | `/en/research/` |
 | `/cv/` | `/en/cv/` |
 
 Blog 已发布 `1-Poster` 中编号 1–34 的全部 34 篇中英文文章（68 个语言页面），分为生信工具、蛋白结构与分子模拟、R 与数据可视化、Linux 与开发环境、效率工具与写作五类。CV 和 Research 目前仍为占位状态；Google Scholar 链接已接入 Research 页面。
 
 文章图片统一存放在 `public/images/blog/<postSlug>/`，中英文共用。原始 `1-Poster/`、`整理的文档/` 和 `链接检查报告.md` 是本地素材，不进入公开仓库。
+
+文章列表每页 15 篇：第 1 页仍是 `/blog/`，后续页面使用 `/blog/page/2/`、`/blog/page/3/` 等地址；主题页同理。
 
 ## 部署
 
